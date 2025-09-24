@@ -14,9 +14,9 @@ public class Formulario extends javax.swing.JFrame {
         initComponents();
 
         this.setLocationRelativeTo(this);
-        
 
         registro = new Persona[0];
+        inicio();
 
         String[] encabezados = {"Documento", "Nombre", "Email", "Celular", "Edad"};  //los encabezados de la tabla para mostrar la info
 
@@ -24,7 +24,7 @@ public class Formulario extends javax.swing.JFrame {
         //un modelo que se le da cierto fotmato a la tabla 
 
         tblDatos.setModel(modelo);//en la tabla ponerle el modelo ya estipulado arriba
-        inicio();
+        
 
     }
 
@@ -44,27 +44,35 @@ public class Formulario extends javax.swing.JFrame {
 
     public void mostrar() {//mostrar la info guardad en la tabla 
 
-        if(registro != null){  //un if para cuano no halla nada 
-          
+        if (registro != null) {  //un if para cuano no halla nada 
+
             modelo.setRowCount(0);//esto evita que se vuelvan a poner datos que ya estan en la tabla, limpia la tabla
 
-        for (int i = 0; i < registro.length; i++) {  //este for reocorre el vector de la info para mostrarla en la tabla
-            modelo.addRow(new Object[]{registro[i].getDocumento(),//añadir una fila 
-                registro[i].getNombre(),
-                registro[i].getEmail(), //todo estos son lo que estan guardados y se van a mostrar, en orden como esta el String de encabezado 
-                registro[i].getCelular(),
-                registro[i].getEdad()});
+            for (int i = 0; i < registro.length; i++) {  //este for reocorre el vector de la info para mostrarla en la tabla
+                modelo.addRow(new Object[]{registro[i].getDocumento(),//añadir una fila 
+                    registro[i].getNombre(),
+                    registro[i].getEmail(), //todo estos son lo que estan guardados y se van a mostrar, en orden como esta el String de encabezado 
+                    registro[i].getCelular(),
+                    registro[i].getEdad()});
 
-                }
+            }
 
         }
-            
+
     }
-        
-        
-        
-    
-    public void inicio(){  //como aparece por defecto el formulario
+
+    public void actualizar(String nombre, String email, int edad, int celular) {
+        registro[tblDatos.getSelectedRow()].setNombre(nombre);
+        registro[tblDatos.getSelectedRow()].setEmail(email);
+        registro[tblDatos.getSelectedRow()].setCelular(celular);
+        registro[tblDatos.getSelectedRow()].setEdad(edad);
+
+        JOptionPane.showMessageDialog(this, "SE ACTUALIZO CORRECTAMENTE");
+        inicio();
+
+    }
+
+    public void inicio() {  //como aparece por defecto el formulario
         txtDocumento.setEnabled(true);
         btnEnviar1.setEnabled(true);
         btnBuscar1.setEnabled(true);
@@ -73,9 +81,9 @@ public class Formulario extends javax.swing.JFrame {
         txtDocumento.requestFocus();
         limpiar();
         mostrar();
+         lblContador.setText(registro.length + "");
     }
-    
-    
+
     public void editar(int indice) { //metodo para editar
         txtDocumento.setText(registro[indice].getDocumento());
         txtNombre.setText(registro[indice].getNombre());
@@ -84,12 +92,13 @@ public class Formulario extends javax.swing.JFrame {
         txtEdad.setText(registro[indice].getEdad() + "");
 
         txtDocumento.setEnabled(false);
-        btnActualizar.setEnabled(true);
-        txtDocumento.setEnabled(true);
-        btnEnviar1.setEnabled(true);
-        btnBuscar1.setEnabled(true);
-        btnEliminar.setEnabled(true);
         btnActualizar.setEnabled(false);
+        txtDocumento.setEnabled(false);
+        txtNombre.requestFocus();
+        btnEnviar1.setEnabled(false);
+        btnBuscar1.setEnabled(false);
+        btnEliminar.setEnabled(false);
+        btnActualizar.setEnabled(true);
     }
 
     public void limpiar() {  //limpiar las casillas para escribir 
@@ -121,6 +130,26 @@ public class Formulario extends javax.swing.JFrame {
             }
         }
         return -1;
+    }
+
+    public void eliminar(int indice) {
+        Persona[] aux = new Persona[registro.length - 1];
+
+        for (int i = 0; i < registro.length; i++) {
+            if (i < indice) {
+                aux[i] = registro[i];
+
+            } else if (i > indice) {
+                aux[i - 1] = registro[i];
+
+            }
+        }
+        
+        registro = aux;
+        
+        JOptionPane.showMessageDialog(this, "Registro eliminado ");
+
+        inicio();
     }
 
     @SuppressWarnings("unchecked")
@@ -168,7 +197,7 @@ public class Formulario extends javax.swing.JFrame {
 
         lblDocumento.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         lblDocumento.setText("Documento:");
-        jPanel1.add(lblDocumento, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 100, -1, 40));
+        jPanel1.add(lblDocumento, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 90, -1, 40));
 
         txtDocumento.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         txtDocumento.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -177,38 +206,38 @@ public class Formulario extends javax.swing.JFrame {
                 txtDocumentoActionPerformed(evt);
             }
         });
-        jPanel1.add(txtDocumento, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 100, 310, 40));
+        jPanel1.add(txtDocumento, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 90, 310, 40));
 
         lblNombre.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         lblNombre.setText("Nombre:");
-        jPanel1.add(lblNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 180, -1, 40));
+        jPanel1.add(lblNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 140, -1, 40));
 
         txtNombre.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         txtNombre.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        jPanel1.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 180, 310, 40));
+        jPanel1.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 140, 310, 40));
 
         lblEmail.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         lblEmail.setText("Email:");
-        jPanel1.add(lblEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 260, -1, 40));
+        jPanel1.add(lblEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 190, -1, 40));
 
         txtEmail.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         txtEmail.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        jPanel1.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 260, 310, 40));
+        jPanel1.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 190, 310, 40));
 
         lblCelular.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         lblCelular.setText("Celular:");
-        jPanel1.add(lblCelular, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 340, -1, 40));
+        jPanel1.add(lblCelular, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 240, -1, 40));
 
         txtCelular.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         txtCelular.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        jPanel1.add(txtCelular, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 340, 310, 40));
+        jPanel1.add(txtCelular, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 240, 310, 40));
 
         btnEliminar.setBackground(new java.awt.Color(204, 255, 255));
         btnEliminar.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/icons8-eliminar-16.png"))); // NOI18N
         btnEliminar.setText("ELIMINAR");
         btnEliminar.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnEliminar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnEliminar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnEliminar.setHideActionText(true);
         btnEliminar.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnEliminar.setIconTextGap(8);
@@ -217,15 +246,15 @@ public class Formulario extends javax.swing.JFrame {
                 btnEliminarActionPerformed(evt);
             }
         });
-        jPanel1.add(btnEliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 700, 210, 30));
+        jPanel1.add(btnEliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 400, 160, 30));
 
         lbledad.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         lbledad.setText("Edad:");
-        jPanel1.add(lbledad, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 420, -1, 40));
+        jPanel1.add(lbledad, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 290, -1, 40));
 
         txtEdad.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         txtEdad.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        jPanel1.add(txtEdad, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 420, 310, 40));
+        jPanel1.add(txtEdad, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 290, 310, 40));
 
         lblregistrados.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         lblregistrados.setText("registrados ");
@@ -249,17 +278,17 @@ public class Formulario extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        tblDatos.setCursor(new java.awt.Cursor(java.awt.Cursor.WAIT_CURSOR));
+        tblDatos.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jScrollPane1.setViewportView(tblDatos);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 560, 450, 180));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 460, 450, 170));
 
         btnEnviar1.setBackground(new java.awt.Color(204, 255, 255));
         btnEnviar1.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         btnEnviar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/icons8-enviar-16.png"))); // NOI18N
         btnEnviar1.setText("ENVIAR");
         btnEnviar1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnEnviar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnEnviar1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnEnviar1.setHideActionText(true);
         btnEnviar1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnEnviar1.setIconTextGap(8);
@@ -268,14 +297,14 @@ public class Formulario extends javax.swing.JFrame {
                 btnEnviar1ActionPerformed(evt);
             }
         });
-        jPanel1.add(btnEnviar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 500, 440, 30));
+        jPanel1.add(btnEnviar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 350, 440, 30));
 
         btnBuscar1.setBackground(new java.awt.Color(204, 255, 255));
         btnBuscar1.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         btnBuscar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/icons8-buscar-16.png"))); // NOI18N
         btnBuscar1.setText("BUSCAR");
         btnBuscar1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBuscar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnBuscar1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnBuscar1.setHideActionText(true);
         btnBuscar1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnBuscar1.setIconTextGap(8);
@@ -284,14 +313,14 @@ public class Formulario extends javax.swing.JFrame {
                 btnBuscar1ActionPerformed(evt);
             }
         });
-        jPanel1.add(btnBuscar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 580, 210, 30));
+        jPanel1.add(btnBuscar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 400, 160, 30));
 
         btnEditar.setBackground(new java.awt.Color(204, 255, 255));
         btnEditar.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         btnEditar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/icons8-editar-16.png"))); // NOI18N
         btnEditar.setText("EDITAR");
         btnEditar.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnEditar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnEditar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnEditar.setHideActionText(true);
         btnEditar.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnEditar.setIconTextGap(8);
@@ -300,14 +329,14 @@ public class Formulario extends javax.swing.JFrame {
                 btnEditarActionPerformed(evt);
             }
         });
-        jPanel1.add(btnEditar, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 620, 210, 30));
+        jPanel1.add(btnEditar, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 400, 160, 30));
 
         btnActualizar.setBackground(new java.awt.Color(204, 255, 255));
         btnActualizar.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         btnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/icons8-actualizar-16.png"))); // NOI18N
         btnActualizar.setText("ACTUALIZAR");
         btnActualizar.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnActualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnActualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnActualizar.setHideActionText(true);
         btnActualizar.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnActualizar.setIconTextGap(8);
@@ -316,7 +345,7 @@ public class Formulario extends javax.swing.JFrame {
                 btnActualizarActionPerformed(evt);
             }
         });
-        jPanel1.add(btnActualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 660, 210, 30));
+        jPanel1.add(btnActualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 400, 160, 30));
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/icons8-origami-16.png"))); // NOI18N
         jLabel2.setText(" ");
@@ -334,7 +363,7 @@ public class Formulario extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 762, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 730, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -347,7 +376,20 @@ public class Formulario extends javax.swing.JFrame {
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
 
-       
+        if (tblDatos.getSelectedRow() != -1) {
+            int op = JOptionPane.showConfirmDialog(this, "¿ESTA SEGURO DE ELIMINAR ESTE REGISTRO?", "eliminar registro", JOptionPane.WARNING_MESSAGE);
+
+            if (op == JOptionPane.YES_OPTION) {
+                eliminar(tblDatos.getSelectedRow());
+            } else {
+                JOptionPane.showMessageDialog(this, "no se realizo ningun cambio");
+            }
+
+        } else {
+            JOptionPane.showMessageDialog(this, "DEBES SELECIONAR UN USUARIO EN LA TABLA");
+        }
+
+
     }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void btnEnviar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnviar1ActionPerformed
@@ -359,7 +401,12 @@ public class Formulario extends javax.swing.JFrame {
         int edad = Integer.parseInt(txtEdad.getText());  //convertir un string a entero
         int celular = Integer.parseInt(txtCelular.getText());  //convertir un string a entero
 
+        
         insertar(documento, nombre, edad, email, celular);
+        
+         {
+          
+        }
 
     }//GEN-LAST:event_btnEnviar1ActionPerformed
 
@@ -378,7 +425,7 @@ public class Formulario extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "no se econtraron resultados a la busqueda");
 
         }
-    
+
     }//GEN-LAST:event_btnBuscar1ActionPerformed
 
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
@@ -392,7 +439,14 @@ public class Formulario extends javax.swing.JFrame {
     }//GEN-LAST:event_btnEditarActionPerformed
 
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
-        // TODO add your handling code here:
+
+        String nombre = txtNombre.getText();
+        String email = txtEmail.getText();
+        int edad = Integer.parseInt(txtEdad.getText());
+        int celular = Integer.parseInt(txtCelular.getText());
+
+        actualizar(nombre, email, edad, celular);
+
     }//GEN-LAST:event_btnActualizarActionPerformed
 
     /**
