@@ -152,10 +152,14 @@ public class Formulario extends javax.swing.JFrame {
         inicio();
     }
 
+    
+        
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        grpSexo = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
         lblDocumento = new javax.swing.JLabel();
@@ -167,7 +171,7 @@ public class Formulario extends javax.swing.JFrame {
         lblCelular = new javax.swing.JLabel();
         txtCelular = new javax.swing.JTextField();
         btnEliminar = new javax.swing.JButton();
-        lbledad = new javax.swing.JLabel();
+        lblePrograma = new javax.swing.JLabel();
         txtEdad = new javax.swing.JTextField();
         lblregistrados = new javax.swing.JLabel();
         lblContador = new javax.swing.JLabel();
@@ -178,6 +182,11 @@ public class Formulario extends javax.swing.JFrame {
         btnEditar = new javax.swing.JButton();
         btnActualizar = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
+        rdbFemenino = new javax.swing.JRadioButton();
+        lbledad1 = new javax.swing.JLabel();
+        rdbMasculino = new javax.swing.JRadioButton();
+        lbleSexo1 = new javax.swing.JLabel();
+        cbxPrograma = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("FORMULARIO DE REGISTRO ");
@@ -246,11 +255,11 @@ public class Formulario extends javax.swing.JFrame {
                 btnEliminarActionPerformed(evt);
             }
         });
-        jPanel1.add(btnEliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 400, 160, 30));
+        jPanel1.add(btnEliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 510, 160, 30));
 
-        lbledad.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
-        lbledad.setText("Edad:");
-        jPanel1.add(lbledad, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 290, -1, 40));
+        lblePrograma.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
+        lblePrograma.setText("Programa: ");
+        jPanel1.add(lblePrograma, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 390, -1, 40));
 
         txtEdad.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
         txtEdad.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -281,7 +290,7 @@ public class Formulario extends javax.swing.JFrame {
         tblDatos.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jScrollPane1.setViewportView(tblDatos);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 460, 450, 170));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 560, 450, 100));
 
         btnEnviar1.setBackground(new java.awt.Color(204, 255, 255));
         btnEnviar1.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
@@ -297,7 +306,7 @@ public class Formulario extends javax.swing.JFrame {
                 btnEnviar1ActionPerformed(evt);
             }
         });
-        jPanel1.add(btnEnviar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 350, 440, 30));
+        jPanel1.add(btnEnviar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 460, 440, 30));
 
         btnBuscar1.setBackground(new java.awt.Color(204, 255, 255));
         btnBuscar1.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
@@ -313,7 +322,7 @@ public class Formulario extends javax.swing.JFrame {
                 btnBuscar1ActionPerformed(evt);
             }
         });
-        jPanel1.add(btnBuscar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 400, 160, 30));
+        jPanel1.add(btnBuscar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 510, 160, 30));
 
         btnEditar.setBackground(new java.awt.Color(204, 255, 255));
         btnEditar.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
@@ -329,7 +338,7 @@ public class Formulario extends javax.swing.JFrame {
                 btnEditarActionPerformed(evt);
             }
         });
-        jPanel1.add(btnEditar, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 400, 160, 30));
+        jPanel1.add(btnEditar, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 510, 160, 30));
 
         btnActualizar.setBackground(new java.awt.Color(204, 255, 255));
         btnActualizar.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
@@ -345,12 +354,49 @@ public class Formulario extends javax.swing.JFrame {
                 btnActualizarActionPerformed(evt);
             }
         });
-        jPanel1.add(btnActualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 400, 160, 30));
+        jPanel1.add(btnActualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 510, 160, 30));
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/icons8-origami-16.png"))); // NOI18N
         jLabel2.setText(" ");
         jLabel2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 130, 30));
+
+        grpSexo.add(rdbFemenino);
+        rdbFemenino.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
+        rdbFemenino.setText("Femenino");
+        rdbFemenino.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rdbFemeninoActionPerformed(evt);
+            }
+        });
+        jPanel1.add(rdbFemenino, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 350, -1, -1));
+
+        lbledad1.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
+        lbledad1.setText("Edad:");
+        jPanel1.add(lbledad1, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 290, -1, 40));
+
+        grpSexo.add(rdbMasculino);
+        rdbMasculino.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
+        rdbMasculino.setText("Masculino");
+        rdbMasculino.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rdbMasculinoActionPerformed(evt);
+            }
+        });
+        jPanel1.add(rdbMasculino, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 350, -1, -1));
+
+        lbleSexo1.setFont(new java.awt.Font("MS UI Gothic", 1, 18)); // NOI18N
+        lbleSexo1.setText("Sexo:");
+        jPanel1.add(lbleSexo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 340, -1, 40));
+
+        cbxPrograma.setFont(new java.awt.Font("MS UI Gothic", 1, 14)); // NOI18N
+        cbxPrograma.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "seleccione un campo","Ingenieria de sistemas", "Psicologia", "Trabajo social", "Mendigo" }));
+        cbxPrograma.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cbxProgramaActionPerformed(evt);
+            }
+        });
+        jPanel1.add(cbxPrograma, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 400, 330, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -363,7 +409,7 @@ public class Formulario extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 730, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 680, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -395,19 +441,40 @@ public class Formulario extends javax.swing.JFrame {
     private void btnEnviar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnviar1ActionPerformed
         // TODO add your handling code here:
         //guardar la info del formulario
-        String nombre = txtNombre.getText();
-        String documento = txtDocumento.getText();
-        String email = txtEmail.getText();
-        int edad = Integer.parseInt(txtEdad.getText());  //convertir un string a entero
-        int celular = Integer.parseInt(txtCelular.getText());  //convertir un string a entero
-
+       // Validar que no haya campos vacíos
+    if (txtDocumento.getText().trim().isEmpty() ||
+        txtNombre.getText().trim().isEmpty() ||
+        txtEmail.getText().trim().isEmpty() ||
+        txtEdad.getText().trim().isEmpty() ||
+        txtCelular.getText().trim().isEmpty()) {
         
-        insertar(documento, nombre, edad, email, celular);
-        
-         {
-          
-        }
+        JOptionPane.showMessageDialog(this,  "Falta una casilla por llenar", "Error", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
 
+    // Tomar datos
+    String nombre = txtNombre.getText();
+    String documento = txtDocumento.getText();
+    String email = txtEmail.getText();
+    //transformacion
+    int edad = Integer.parseInt(txtEdad.getText().trim());  
+    int celular = Integer.parseInt(txtCelular.getText().trim());  
+
+    insertar(documento, nombre, edad, email, celular);
+    
+    String programa;
+    /*       
+    char sexo;
+    
+    if (rdbMasculino.isSelected()){
+    sexo = 'm';
+    }else if (rdbFemenino.isSelected()){
+    sexo = 'f';
+    }*/
+    
+    programa = (String)cbxPrograma.getSelectedItem();
+    JOptionPane.showMessageDialog(this, programa);
+    
     }//GEN-LAST:event_btnEnviar1ActionPerformed
 
     private void btnBuscar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscar1ActionPerformed
@@ -440,14 +507,41 @@ public class Formulario extends javax.swing.JFrame {
 
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
 
-        String nombre = txtNombre.getText();
-        String email = txtEmail.getText();
-        int edad = Integer.parseInt(txtEdad.getText());
-        int celular = Integer.parseInt(txtCelular.getText());
+    /* if (txtDocumento.getText().trim().isEmpty() ||
+        txtNombre.getText().trim().isEmpty() ||
+        txtEmail.getText().trim().isEmpty() ||
+        txtEdad.getText().trim().isEmpty() ||
+        txtCelular.getText().trim().isEmpty()) {
+        
+        JOptionPane.showMessageDialog(this, "Falta una casilla por llenar","Error", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+        */
+    String nombre = txtNombre.getText();
+    String documento = txtDocumento.getText();
+    String email = txtEmail.getText();
+    //transformcarra
+    int edad = Integer.parseInt(txtEdad.getText().trim());  
+    int celular = Integer.parseInt(txtCelular.getText().trim());  
 
-        actualizar(nombre, email, edad, celular);
+    actualizar(nombre, email, edad, celular);
 
     }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void cbxProgramaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxProgramaActionPerformed
+        // TODO add your handling code here:
+        
+        
+        
+    }//GEN-LAST:event_cbxProgramaActionPerformed
+
+    private void rdbMasculinoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdbMasculinoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_rdbMasculinoActionPerformed
+
+    private void rdbFemeninoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdbFemeninoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_rdbFemeninoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -490,6 +584,8 @@ public class Formulario extends javax.swing.JFrame {
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnEnviar1;
+    private javax.swing.JComboBox<String> cbxPrograma;
+    private javax.swing.ButtonGroup grpSexo;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
@@ -499,8 +595,12 @@ public class Formulario extends javax.swing.JFrame {
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblNombre;
     private javax.swing.JLabel lblTitulo;
-    private javax.swing.JLabel lbledad;
+    private javax.swing.JLabel lblePrograma;
+    private javax.swing.JLabel lbleSexo1;
+    private javax.swing.JLabel lbledad1;
     private javax.swing.JLabel lblregistrados;
+    private javax.swing.JRadioButton rdbFemenino;
+    private javax.swing.JRadioButton rdbMasculino;
     private javax.swing.JTable tblDatos;
     private javax.swing.JTextField txtCelular;
     private javax.swing.JTextField txtDocumento;
@@ -508,4 +608,6 @@ public class Formulario extends javax.swing.JFrame {
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtNombre;
     // End of variables declaration//GEN-END:variables
+
+    
 }
